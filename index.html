@@ -23,6 +23,9 @@
 <div class="hud" id="item"></div>
 <div class="hud" id="br"><div id="lamps"><span id="lBoost">Deye</span><span id="lDrift">Занос</span><span id="lHand">Ручник</span></div><span class="num" id="kmh">0</span><span id="unit">км/ч</span><span id="gear">N</span></div>
 <div id="say" role="status"></div>
+<div id="tail" role="status" hidden><b></b><span></span><i></i></div>
+<div id="sub" aria-live="polite" hidden><b></b><span></span></div>
+<div id="summons" hidden aria-hidden="true"><b>ПОВІСТКА</b><p>Гравцю на ім’я <u></u></p><p>З’явитися негайно. Мати при собі: ВИХОР, тормозок, гарний настрій.</p><em>Розписався на капоті</em></div>
 
 <div id="menu" class="screen"><div class="card">
   <h1>Гонка до НП №11</h1>
@@ -40,7 +43,7 @@
 <div class="keys"><kbd>WASD или стрелки</kbd><span>газ, тормоз, руль</span><kbd>Пробел</kbd><span>ручник: занос и дрифт</span><kbd>E</kbd><span>использовать вещь из коробки</span><kbd>R</kbd><span>встать на колёса, вернуться на дорогу</span><kbd>H</kbd><span>посигналить</span><kbd>Мышь</kbd><span>осмотреть машину; клик по игре прячет курсор</span><kbd>Ctrl</kbd><span>держи: курсор, чтобы нажать кнопку; отпустил, и игра снова его забрала</span><kbd>C</kbd><span>вернуть камеру за машину</span><kbd>Esc</kbd><span>пауза и курсор</span><kbd>M, N</kbd><span>радио, следующий трек</span><kbd>O</kbd><span>настройки</span></div>
 </div>
 <div id="lobby" class="screen"><div class="card">
-  <h2>Гараж</h2><p id="lobbyTxt"></p><ul class="who" id="lobbyList"></ul>
+  <h2>Гараж</h2><p id="lobbyTxt"></p><p id="lobbyTck"></p><ul class="who" id="lobbyList"></ul>
   <div class="row"><button class="go" id="ready">Готов</button><button id="leave">Выйти</button></div>
   <div class="seasons" role="group" aria-label="Время года"><button data-season="summer"><i class="pic summer"></i><b>Лето<small>возможен дождь</small></b></button><button data-season="winter"><i class="pic winter"></i><b>Зима<small>скользко, возможен снег</small></b></button></div>
   <div class="look"><span>Машина</span><div class="seg cars"><button data-car="truck">Hyundai Staria</button><button data-car="cabrio">Кабриолет</button><button data-car="ioniq">Hyundai Ioniq 5</button><button data-car="carrera">Porsche 911 Carrera</button></div></div>
@@ -61,6 +64,7 @@
     <p id="optsTxt"></p>
     <div class="look"><span>Эффект скорости</span><div class="seg"><button data-feel="on">Включён</button><button data-feel="off">Выключен</button></div></div>
     <div class="look"><span>Путь на дороге</span><div class="seg"><button data-way="on">Показывать</button><button data-way="off">Не показывать</button></div></div>
+    <div class="look" id="tckRow"><span>Бусики ТЦК</span><div class="seg"><button data-tck="on">Ездят</button><button data-tck="off">Без них</button></div></div>
     <h3>Управление</h3>
     <label class="mix sens"><span>Скорость мыши</span><input type="range" min="30" max="300" step="10" value="100" aria-label="Чувствительность мыши"><output>100%</output></label>
     <div class="look"><span>Мышь вверх</span><div class="seg"><button data-up="low">Камера ниже</button><button data-up="high">Камера выше</button></div></div>
@@ -75,6 +79,7 @@
     <label class="mix"><span>Сигналы машин</span><input type="range" data-mix="horn" min="0" max="200" step="5" aria-label="Громкость: сигналы машин"><output></output></label>
     <label class="mix"><span>Город и море</span><input type="range" data-mix="city" min="0" max="200" step="5" aria-label="Громкость: город и море"><output></output></label>
     <label class="mix"><span>Удары и бонусы</span><input type="range" data-mix="fx" min="0" max="200" step="5" aria-label="Громкость: удары и бонусы"><output></output></label>
+    <label class="mix"><span>Рация ТЦК</span><input type="range" data-mix="talk" min="0" max="200" step="5" aria-label="Громкость: рация ТЦК"><output></output></label>
     <button id="reset">Вернуть громкость как было</button>
   </section></div>
 </div></div>
