@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Neon Tide</title>
-<meta name="claude:search" content="Neon Tide, браузерная 3D-гонка для компьютера. Игрок выбирает машину, везёт коробку по вымышленному приморскому городу и паркуется у почты до закрытия.">
+<meta name="claude:search" content="Neon Tide, браузерная 3D-гонка для компьютера. Игрок выбирает машину, везёт коробку по вымышленному приморскому городу и паркуется у почты.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@700;900&family=Sofia+Sans+Extra+Condensed:ital,wght@0,900;1,900&family=Sofia+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="gonka.css">
@@ -15,7 +15,8 @@
 <p id="nopc">Нужен компьютер с клавиатурой: с телефона не поехать.</p>
 <div id="load"></div>
 <div id="tags"></div>
-<div class="hud" id="tl"><div><small>Место</small><span class="num" id="pos">1</span></div><div><small>Время</small><span class="num" id="time">0:00,0</span></div><div><small>НП до 18:00</small><span class="num" id="post">17:58:00</span></div></div>
+<div id="vykhor" hidden><div><span>ВИХОР</span><b></b></div><i></i></div>
+<div class="hud" id="tl"><div><small>Место</small><span class="num" id="pos">1</span></div><div><small>Время</small><span class="num" id="time">0:00,0</span></div><div><small>Рекорд</small><span class="num" id="post">—</span></div></div>
 <div class="hud" id="way"></div>
 <div class="tools"><button id="set" title="Настройки" aria-label="Настройки"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span class="lbl">Настройки</span></button><button id="snd" title="Звук" aria-label="Звук" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="cut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
 <div id="fm"><button id="radio" title="Радио (M)"><svg class="disc spin" viewBox="0 0 64 64" aria-hidden="true"><g><circle cx="32" cy="32" r="31" fill="#0c0911"/><g fill="none" stroke="#fff" stroke-opacity=".13"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="23.5"/><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="16.5"/></g><path d="M32 32 14 7A31 31 0 0 1 27 1.5zM32 32l18 25a31 31 0 0 1-13 5.5z" fill="#fff" fill-opacity=".16"/><circle cx="32" cy="32" r="12" class="lab"/><path d="M34.5 23.5 27.5 33h4l-2 7.5 7.5-10h-4.2z" fill="#fff"/></g><circle cx="32" cy="32" r="1.8" fill="#0c0911"/></svg><span class="fmt"><span id="radioT">Радио</span><b id="radioN"></b></span></button><button id="play" aria-label="Включить радио"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="next" hidden aria-label="Следующий трек"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l8 6-8 6zM18 6v12"/></svg></button></div>
