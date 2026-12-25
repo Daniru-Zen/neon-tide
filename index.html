@@ -27,6 +27,7 @@
 <div id="tail" role="status" hidden><b></b><span></span><i></i></div>
 <div id="sub" aria-live="polite" hidden><b></b><span></span></div>
 <div id="cuff" hidden><div class="form"><b>Выписывают повестку</b><p>Кому: <u></u></p><p>З’явитися: <u></u></p><div class="bar"><i></i><em></em></div><strong>Жми газ, вырывайся!</strong></div></div>
+<div id="broke" role="status" hidden><b></b><span></span><div><i></i></div><small></small></div>
 <div id="summons" hidden aria-hidden="true"><b>ПОВІСТКА</b><p>Гравцю на ім’я <u></u></p><p>З’явитися негайно. Мати при собі: ВИХОР, тормозок, гарний настрій.</p><em>Розписався на капоті</em><strong>ВРУЧЕНО</strong></div>
 
 <div id="menu" class="screen"><div class="card">
@@ -38,17 +39,19 @@
   <div class="seasons" role="group" aria-label="Время года"><button data-season="summer"><i class="pic summer"></i><b>Лето<small>возможен дождь</small></b></button><button data-season="winter"><i class="pic winter"></i><b>Зима<small>скользко, возможен снег</small></b></button></div>
   <div class="route"><span><small>Маршрут, <i id="wayL"></i></small><b id="wayT"></b></span><button id="other">Другой</button></div>
   <div class="look"><span>Машина</span><div class="seg cars"><button data-car="truck">Hyundai Staria</button><button data-car="cabrio">Ferrari Testarossa</button><button data-car="ioniq">Hyundai Ioniq 5</button><button data-car="carrera">Porsche 911 Carrera</button></div></div>
+  <div class="traits"></div>
   <button class="set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Настройки: графика, эффекты, звук</button>
   <p id="lookTxt"></p>
   <div class="top" id="menuTop"></div>
 </div>
-<div class="keys"><kbd>WASD или стрелки</kbd><span>газ, тормоз, руль</span><kbd>Пробел</kbd><span>ручник: занос и дрифт</span><kbd>E</kbd><span>использовать вещь из коробки</span><kbd>R</kbd><span>встать на колёса, вернуться на дорогу</span><kbd>H</kbd><span>посигналить</span><kbd>Мышь</kbd><span>осмотреть машину; клик по игре прячет курсор</span><kbd>Ctrl</kbd><span>держи: курсор, чтобы нажать кнопку; отпустил, и игра снова его забрала</span><kbd>C</kbd><span>вернуть камеру за машину</span><kbd>Esc</kbd><span>пауза и курсор</span><kbd>M, N</kbd><span>радио, следующий трек</span><kbd>O</kbd><span>настройки</span></div>
+<div class="keys"><kbd>WASD или стрелки</kbd><span>газ, тормоз, руль</span><kbd>Пробел</kbd><span>ручник: занос и дрифт</span><kbd>E</kbd><span>использовать вещь из коробки</span><kbd>R</kbd><span>встать на колёса, если перевернулся</span><kbd>H</kbd><span>посигналить</span><kbd>Мышь</kbd><span>осмотреть машину; клик по игре прячет курсор</span><kbd>Ctrl</kbd><span>держи: курсор, чтобы нажать кнопку; отпустил, и игра снова его забрала</span><kbd>C</kbd><span>вернуть камеру за машину</span><kbd>Esc</kbd><span>пауза и курсор</span><kbd>M, N</kbd><span>радио, следующий трек</span><kbd>O</kbd><span>настройки</span></div>
 </div>
 <div id="lobby" class="screen"><div class="card">
   <h2>Гараж</h2><p id="lobbyTxt"></p><p id="lobbyTck"></p><ul class="who" id="lobbyList"></ul>
   <div class="row"><button class="go" id="ready">Готов</button><button id="leave">Выйти</button></div>
   <div class="seasons" role="group" aria-label="Время года"><button data-season="summer"><i class="pic summer"></i><b>Лето<small>возможен дождь</small></b></button><button data-season="winter"><i class="pic winter"></i><b>Зима<small>скользко, возможен снег</small></b></button></div>
   <div class="look"><span>Машина</span><div class="seg cars"><button data-car="truck">Hyundai Staria</button><button data-car="cabrio">Ferrari Testarossa</button><button data-car="ioniq">Hyundai Ioniq 5</button><button data-car="carrera">Porsche 911 Carrera</button></div></div>
+  <div class="traits"></div>
 </div></div>
 <div id="end" class="screen"><div class="card">
   <h2 id="endTitle"></h2><p id="endTxt"></p><ul class="who" id="endList"></ul>
