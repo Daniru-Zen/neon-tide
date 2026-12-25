@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Neon Tide</title>
+<meta name="claude:search" content="Neon Tide, браузерная 3D-гонка для компьютера. Игрок на грузовике или кабриолете везёт коробку по вымышленному приморскому городу и паркуется у почты до закрытия.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@700;900&family=Sofia+Sans+Extra+Condensed:ital,wght@0,900;1,900&family=Sofia+Sans:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="gonka.css">
+</head>
+<body>
+<canvas id="c" aria-label="Гонка грузовиков"></canvas>
+<p id="nopc">Нужен компьютер с клавиатурой: с телефона не поехать.</p>
+<div id="load">Прогреваем грузовик…</div>
+<div id="tags"></div>
+<div class="hud" id="tl"><div><small>Место</small><span class="num" id="pos">1</span></div><div><small>Время</small><span class="num" id="time">0:00,0</span></div><div><small>НП до 18:00</small><span class="num" id="post">17:58:00</span></div></div>
+<div class="hud" id="way"></div>
+<div class="tools"><button id="set" title="Настройки" aria-label="Настройки"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span class="lbl">Настройки</span></button><button id="snd" title="Звук" aria-label="Звук" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="cut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
+<div id="fm"><button id="radio" title="Радио (M)"><svg class="disc spin" viewBox="0 0 64 64" aria-hidden="true"><g><circle cx="32" cy="32" r="31" fill="#0c0911"/><g fill="none" stroke="#fff" stroke-opacity=".13"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="23.5"/><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="16.5"/></g><path d="M32 32 14 7A31 31 0 0 1 27 1.5zM32 32l18 25a31 31 0 0 1-13 5.5z" fill="#fff" fill-opacity=".16"/><circle cx="32" cy="32" r="12" class="lab"/><path d="M34.5 23.5 27.5 33h4l-2 7.5 7.5-10h-4.2z" fill="#fff"/></g><circle cx="32" cy="32" r="1.8" fill="#0c0911"/></svg><span class="fmt"><span id="radioT">Радио</span><b id="radioN"></b></span></button><button id="play" aria-label="Включить радио"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="next" hidden aria-label="Следующий трек"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l8 6-8 6zM18 6v12"/></svg></button></div>
+<div class="hud" id="bl"><div id="map" role="img" aria-label="Карта: дорога до НП"></div><div id="cargo"><span id="shakeT">ВИХОР в кузове</span><div id="shake"><i></i></div><div id="car" hidden><span id="carT"></span><div><i></i></div></div></div></div>
+<div class="hud" id="item"></div>
+<div class="hud" id="br"><div id="lamps"><span id="lBoost">Deye</span><span id="lDrift">Занос</span><span id="lHand">Ручник</span></div><span class="num" id="kmh">0</span><span id="unit">км/ч</span><span id="gear">N</span></div>
+<div id="say" role="status"></div>
+
+<div id="menu" class="screen"><div class="card">
+  <h1>Гонка до НП №11</h1>
+  <p>Довези ВИХОР до почты раньше коллег. Влетишь в бордюр, он выпадет, и за ним придётся вернуться.</p>
+  <label>Как тебя подписать<input id="nick" maxlength="14" autocomplete="off" spellcheck="false"></label>
+  <div class="row"><button class="go" id="online">Гонять с коллегами</button><button class="go" id="solo">Проехать одному</button></div>
+  <p id="who"></p>
+  <div class="seasons" role="group" aria-label="Время года"><button data-season="summer"><i class="pic summer"></i><b>Лето<small>возможен дождь</small></b></button><button data-season="winter"><i class="pic winter"></i><b>Зима<small>скользко, возможен снег</small></b></button></div>
+  <div class="route"><span><small>Маршрут, <i id="wayL"></i></small><b id="wayT"></b></span><button id="other">Другой</button></div>
+  <div class="look"><span>Машина</span><div class="seg"><button data-car="truck">Грузовик</button><button data-car="cabrio">Кабриолет</button></div></div>
+  <button class="set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Настройки: графика, эффекты, звук</button>
+  <p id="lookTxt"></p>
+  <div class="top" id="menuTop"></div>
+</div>
+<div class="keys"><kbd>WASD или стрелки</kbd><span>газ, тормоз, руль</span><kbd>Пробел</kbd><span>ручник: занос и дрифт</span><kbd>E</kbd><span>использовать вещь из коробки</span><kbd>R</kbd><span>встать на колёса, вернуться на дорогу</span><kbd>H</kbd><span>посигналить</span><kbd>Мышь</kbd><span>осмотреть машину; клик по игре прячет курсор, Esc возвращает</span><kbd>C</kbd><span>вернуть камеру за машину</span><kbd>Esc</kbd><span>пауза и курсор</span><kbd>M, N</kbd><span>радио, следующий трек</span><kbd>O</kbd><span>настройки</span></div>
+</div>
+<div id="lobby" class="screen"><div class="card">
+  <h2>Гараж</h2><p id="lobbyTxt"></p><ul class="who" id="lobbyList"></ul>
+  <div class="row"><button class="go" id="ready">Готов</button><button id="leave">Выйти</button></div>
+  <div class="seasons" role="group" aria-label="Время года"><button data-season="summer"><i class="pic summer"></i><b>Лето<small>возможен дождь</small></b></button><button data-season="winter"><i class="pic winter"></i><b>Зима<small>скользко, возможен снег</small></b></button></div>
+  <div class="look"><span>Машина</span><div class="seg"><button data-car="truck">Грузовик</button><button data-car="cabrio">Кабриолет</button></div></div>
+</div></div>
+<div id="end" class="screen"><div class="card">
+  <h2 id="endTitle"></h2><p id="endTxt"></p><ul class="who" id="endList"></ul>
+  <div class="row"><button class="go" id="again">Ещё раз</button><button id="same" hidden>Этот же</button><button id="home">В меню</button></div>
+  <div class="top" id="endTop"></div>
+</div></div>
+<div id="pause" class="screen"><div class="card"><h2>Перекур</h2><p>Почта подождёт. Но только на паузе.</p><div class="row"><button class="go" id="resume">Ехать дальше</button><button class="set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Настройки</button><button id="quit">В меню</button></div></div></div>
+<div id="opts" role="dialog" aria-modal="true" aria-labelledby="optsT"><div class="sheet">
+  <header><h2 id="optsT">Настройки</h2><button class="go" id="optsX">Готово</button></header>
+  <div class="cols"><section>
+    <h3>Графика и эффекты</h3>
+    <div class="look"><span>Графика</span><div class="seg"><button data-look="pretty">Красиво</button><button data-look="fast">Быстро</button></div></div>
+    <div class="look" id="times"><span>Время суток</span><div class="seg"><button data-time="sunset">Закат</button><button data-time="evening">Вечер</button><button data-time="night">Ночь</button></div></div>
+    <p id="optsTxt"></p>
+    <div class="look"><span>Эффект скорости</span><div class="seg"><button data-feel="on">Включён</button><button data-feel="off">Выключен</button></div></div>
+    <div class="look"><span>Путь на дороге</span><div class="seg"><button data-way="on">Показывать</button><button data-way="off">Не показывать</button></div></div>
+    <h3>Управление</h3>
+    <label class="mix sens"><span>Скорость мыши</span><input type="range" min="30" max="300" step="10" value="100" aria-label="Чувствительность мыши"><output>100%</output></label>
+    <div class="look"><span>Мышь вверх</span><div class="seg"><button data-up="low">Камера ниже</button><button data-up="high">Камера выше</button></div></div>
+  </section><section>
+    <h3>Музыка</h3>
+    <div class="look"><span>Радио</span><div class="seg"><button data-radio="off">Выключено</button><button data-radio="wave">Волна 220</button><button data-radio="own">Своя музыка</button></div></div>
+    <label class="mix"><span>Радио</span><input type="range" data-mix="radio" min="0" max="100" step="5" aria-label="Громкость: радио"><output></output></label>
+    <h3>Громкость</h3>
+    <label class="mix"><span>Весь звук</span><input type="range" data-mix="all" min="0" max="100" step="5" aria-label="Громкость: весь звук"><output></output></label>
+    <label class="mix"><span>Машина</span><input type="range" data-mix="car" min="0" max="200" step="5" aria-label="Громкость: машина"><output></output></label>
+    <label class="mix"><span>Дождь</span><input type="range" data-mix="rain" min="0" max="200" step="5" aria-label="Громкость: дождь"><output></output></label>
+    <label class="mix"><span>Сигналы машин</span><input type="range" data-mix="horn" min="0" max="200" step="5" aria-label="Громкость: сигналы машин"><output></output></label>
+    <label class="mix"><span>Город и море</span><input type="range" data-mix="city" min="0" max="200" step="5" aria-label="Громкость: город и море"><output></output></label>
+    <label class="mix"><span>Удары и бонусы</span><input type="range" data-mix="fx" min="0" max="200" step="5" aria-label="Громкость: удары и бонусы"><output></output></label>
+    <button id="reset">Вернуть громкость как было</button>
+  </section></div>
+</div></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

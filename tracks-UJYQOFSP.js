@@ -1,0 +1,1 @@
+import"./chunk-WOT6VMZA.js";var e=[{file:"running-the-last-light.mp3",name:"Running the Last Light"},{file:"curves-of-the-shore.mp3",name:"Curves of the Shore"},{file:"hold-the-wheel.mp3",name:"Hold the Wheel"},{file:"running-every-light.mp3",name:"Running Every Light"}];export{e as default};
