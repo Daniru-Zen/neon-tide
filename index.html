@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" style="background:#150b22">
 <head>
 <meta charset="utf-8">
 <title>Neon Tide</title>
@@ -7,11 +7,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@700;900&family=Sofia+Sans+Extra+Condensed:ital,wght@0,900;1,900&family=Sofia+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="gonka.css">
+<link rel="stylesheet" href="load.css">
+<script type="module" async src="load.js"></script>
 </head>
 <body>
 <canvas id="c" aria-label="Гонка грузовиков"></canvas>
 <p id="nopc">Нужен компьютер с клавиатурой: с телефона не поехать.</p>
-<div id="load">Прогреваем грузовик…</div>
+<div id="load"></div>
 <div id="tags"></div>
 <div class="hud" id="tl"><div><small>Место</small><span class="num" id="pos">1</span></div><div><small>Время</small><span class="num" id="time">0:00,0</span></div><div><small>НП до 18:00</small><span class="num" id="post">17:58:00</span></div></div>
 <div class="hud" id="way"></div>

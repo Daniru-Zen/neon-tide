@@ -1,0 +1,30 @@
+
+#load{position:fixed;inset:0;z-index:8;overflow:hidden;color:#fff;background:linear-gradient(#1c1030 0,#43264f 38%,#8d4d68 62%,#dd9273 80%);transition:opacity .32s;contain:strict}
+#load.cold{background:linear-gradient(#1a1d3a 0,#3c4470 38%,#7d7ea6 62%,#d9b7b4 80%)}
+#load>b{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:20px;background:var(--ink)}
+#load.gone{opacity:0;pointer-events:none}#load.gone *{animation-play-state:paused!important}
+#load .scene{--x:calc(58vw - 3em);--g:max(21vh,2.3em);position:absolute;inset:0;font-size:clamp(46px,min(7.4vw,13vh),150px);line-height:1}
+#load .sun{position:absolute;right:12vw;bottom:calc(var(--g) + .4em);width:5em;height:5em;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,178,.95) 0 33%,rgba(255,200,140,.32) 36%,rgba(255,180,120,0))}
+#load.cold .sun{background:radial-gradient(closest-side,rgba(255,240,226,.85) 0 28%,rgba(255,226,208,.28) 31%,rgba(255,220,200,0))}
+#load .strip{position:absolute;left:0;bottom:var(--g);width:calc(100vw + var(--w));background-repeat:repeat-x;animation:ld-go linear infinite;will-change:transform}
+@keyframes ld-go{to{transform:translateX(calc(var(--w) * -1))}}
+#load .road{bottom:auto;top:calc(100% - var(--g) - .2em)}
+#load .scene::after{content:'';position:absolute;inset:auto 0 0;height:calc(var(--g) - 2.95em);background:#1e1226}#load.cold .scene::after{background:#34344f}
+#load .snow{inset:-8em auto auto 0;height:calc(100% + 8em)!important;background-repeat:repeat;animation-name:ld-snow}#load .big{opacity:.8}
+@keyframes ld-snow{to{transform:translate(calc(var(--w) * -1),var(--w))}}
+#load .ride{position:absolute;left:var(--x);bottom:calc(var(--g) - .66em)}
+#load .under{position:absolute;bottom:.28em;height:.5em;border-radius:.2em;background:#0d0813}#load .under::after{content:'';position:absolute;left:-.9em;right:-.9em;bottom:-.48em;height:.36em;background:radial-gradient(closest-side,rgba(8,4,14,.75) 40%,rgba(8,4,14,0));border-radius:50%}
+#load .hop,#load .jump{position:absolute;animation:6s linear infinite;will-change:transform}#load .hop{bottom:0}#load .jump{animation-name:ld-jump}
+#load .ride img,#load .slide img{display:block;width:100%;height:100%}
+#load .hop img{animation:ld-spin linear infinite;will-change:transform}@keyframes ld-spin{to{transform:rotate(360deg)}}
+#load .body{position:absolute;inset:0;animation:ld-body 6s ease-in-out infinite;transform-origin:50% 80%;will-change:transform}#load .body .shell{position:absolute;inset:0;animation:ld-idle .22s ease-in-out infinite alternate}
+@keyframes ld-idle{to{transform:translateY(.012em)}}
+#load .jump img{animation:ld-flip 6s linear infinite;will-change:transform}
+#load .shade{position:absolute;inset:0 0 auto;height:46%;background:linear-gradient(rgba(28,16,48,.72) 0,rgba(28,16,48,.42) 45%,rgba(28,16,48,0))}#load.cold .shade{background:linear-gradient(rgba(26,29,58,.72) 0,rgba(26,29,58,.42) 45%,rgba(26,29,58,0))}
+#load .lines{position:absolute;left:clamp(24px,6vw,110px);top:clamp(28px,9vh,110px);right:24px}
+#load .lines p{position:absolute;left:0;top:0;max-width:min(13.5em,100%);margin:0;color:#fff;font:italic 900 clamp(40px,min(6vw,11vh),108px)/.94 "Sofia Sans Extra Condensed","Arial Narrow",Rubik,sans-serif;letter-spacing:-.005em;text-wrap:balance;opacity:0;animation:ld-line linear infinite;will-change:opacity}
+#load .path{position:absolute;left:clamp(24px,6vw,110px);right:clamp(24px,6vw,110px);bottom:clamp(16px,3.6vh,40px);height:1.8em;font-size:clamp(17px,1.25vw,28px);--end:5.4em}
+#load .track{position:absolute;left:0;right:var(--end);bottom:3px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}#load .track i{display:block;height:100%;background:#f3c590;transform:translateX(calc((var(--p,0) - 1) * 100%));transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+#load .slide{position:absolute;left:0;right:var(--end);bottom:7px;height:1.4em;transform:translateX(calc(var(--p,0) * 100%));transition:transform .7s cubic-bezier(.3,.7,.3,1);will-change:transform}#load .slide img{width:1.12em;height:1.4em;margin-left:-.56em}
+#load .path b{position:absolute;right:0;bottom:-3px;font:700 1em/1 "Sofia Sans",Rubik,sans-serif;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#load .scene *{animation:none!important}#load .snow{display:none}}
