@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Neon Tide</title>
-<meta name="claude:search" content="Neon Tide, браузерная 3D-гонка для компьютера. Игрок на грузовике или кабриолете везёт коробку по вымышленному приморскому городу и паркуется у почты до закрытия.">
+<meta name="claude:search" content="Neon Tide, браузерная 3D-гонка для компьютера. Игрок выбирает машину, везёт коробку по вымышленному приморскому городу и паркуется у почты до закрытия.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@700;900&family=Sofia+Sans+Extra+Condensed:ital,wght@0,900;1,900&family=Sofia+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="gonka.css">
@@ -30,7 +30,7 @@
   <p id="who"></p>
   <div class="seasons" role="group" aria-label="Время года"><button data-season="summer"><i class="pic summer"></i><b>Лето<small>возможен дождь</small></b></button><button data-season="winter"><i class="pic winter"></i><b>Зима<small>скользко, возможен снег</small></b></button></div>
   <div class="route"><span><small>Маршрут, <i id="wayL"></i></small><b id="wayT"></b></span><button id="other">Другой</button></div>
-  <div class="look"><span>Машина</span><div class="seg"><button data-car="truck">Грузовик</button><button data-car="cabrio">Кабриолет</button></div></div>
+  <div class="look"><span>Машина</span><div class="seg cars"><button data-car="truck">Грузовик</button><button data-car="cabrio">Кабриолет</button><button data-car="ioniq">Hyundai Ioniq 5</button><button data-car="carrera">Porsche 911 Carrera</button></div></div>
   <button class="set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Настройки: графика, эффекты, звук</button>
   <p id="lookTxt"></p>
   <div class="top" id="menuTop"></div>
@@ -41,7 +41,7 @@
   <h2>Гараж</h2><p id="lobbyTxt"></p><ul class="who" id="lobbyList"></ul>
   <div class="row"><button class="go" id="ready">Готов</button><button id="leave">Выйти</button></div>
   <div class="seasons" role="group" aria-label="Время года"><button data-season="summer"><i class="pic summer"></i><b>Лето<small>возможен дождь</small></b></button><button data-season="winter"><i class="pic winter"></i><b>Зима<small>скользко, возможен снег</small></b></button></div>
-  <div class="look"><span>Машина</span><div class="seg"><button data-car="truck">Грузовик</button><button data-car="cabrio">Кабриолет</button></div></div>
+  <div class="look"><span>Машина</span><div class="seg cars"><button data-car="truck">Грузовик</button><button data-car="cabrio">Кабриолет</button><button data-car="ioniq">Hyundai Ioniq 5</button><button data-car="carrera">Porsche 911 Carrera</button></div></div>
 </div></div>
 <div id="end" class="screen"><div class="card">
   <h2 id="endTitle"></h2><p id="endTxt"></p><ul class="who" id="endList"></ul>
